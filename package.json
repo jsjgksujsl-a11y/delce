@@ -22,9 +22,11 @@
     "files": [
       "main.js",
       "index.html",
-      "package.json"
+      "package.json",
+      "assets/icon.ico"
     ],
     "win": {
+      "icon": "assets/icon.ico",
       "target": [
         "nsis",
         "portable"
