@@ -8,6 +8,7 @@ function createWindow() {
     minWidth: 720,
     minHeight: 560,
     title: 'Дельце',
+    icon: path.join(__dirname, 'assets', 'icon.ico'),
     autoHideMenuBar: true,
     webPreferences: {
       nodeIntegration: false,
