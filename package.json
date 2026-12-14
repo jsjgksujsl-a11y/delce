@@ -1,0 +1,46 @@
+{
+  "name": "delce-desktop",
+  "version": "1.0.0",
+  "description": "Дельце — планы, заметки и фокус",
+  "main": "main.js",
+  "author": "Delce",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "app.delce.desktop",
+    "productName": "Дельце",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "index.html",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Дельце"
+    },
+    "portable": {
+      "artifactName": "Delce-Portable-${version}.${ext}"
+    },
+    "artifactName": "Delce-Setup-${version}.${ext}"
+  }
+}
