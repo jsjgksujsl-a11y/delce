@@ -7,6 +7,7 @@
   "license": "UNLICENSED",
   "scripts": {
     "start": "electron .",
+    "predist": "node scripts/create-icon.js",
     "dist": "electron-builder --win nsis portable --publish never"
   },
   "devDependencies": {
