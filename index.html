@@ -137,6 +137,41 @@ kbd{padding:1px 7px;border-radius:6px;border:1px solid var(--ln);background:var(
 .foot{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition-property:opacity,color,background-color,border-color!important}.t.in,.n{animation:fade .2s both!important}.n,.n:focus-within{transform:rotate(var(--r))!important}}
+
+/* Native mobile layout: comfortable touch targets and Android safe areas */
+@media(max-width:640px){
+  body{min-height:100dvh;padding-bottom:env(safe-area-inset-bottom)}
+  .wrap{padding:calc(14px + env(safe-area-inset-top)) 14px calc(104px + env(safe-area-inset-bottom))}
+  .top{gap:8px;margin-bottom:22px}
+  .logo{font-size:20px}
+  .tools{gap:2px}
+  .ib{padding:8px 9px;min-height:44px;font-size:13px}
+  .hero{gap:12px;margin-bottom:22px}
+  .hero h1{font-size:clamp(25px,8vw,36px)}
+  .hero p{font-size:14px}
+  .tabs{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));width:auto;max-width:480px;margin:0 auto;transform:none;display:flex;justify-content:space-around;padding:4px}
+  .tabs button{flex:1;min-height:48px;padding:9px 4px;font-size:12px;white-space:nowrap}
+  .add{gap:8px}
+  .add input[type=text]{min-height:48px}
+  .add input[type=date],.add .pb,.go{min-height:46px}
+  .chip{min-height:40px;padding:8px 13px}
+  .t{gap:8px;padding:12px 10px;min-height:60px}
+  .ck{width:28px;height:28px;margin-right:3px}
+  .dt{font-size:11px}
+  .x{min-height:40px;padding:8px}
+  .ng{grid-template-columns:minmax(0,1fr);gap:14px}
+  .n{grid-column:span 1!important;padding:14px}
+  .n textarea{min-height:125px}
+  .nf{opacity:1;gap:8px}
+  .nf button.s{min-height:36px;padding:7px 9px}
+  .dot{width:20px;height:20px}
+  .big{width:min(270px,72vw)}
+  .fc{gap:14px}
+  .fc input{min-height:46px}
+  .tg summary{min-height:52px;padding:15px 16px}
+  .tb{padding:0 16px 16px}
+  .tb input,.tb textarea,.tb select{min-height:44px}
+}
 </style>
 </head>
 <body>

@@ -1,0 +1,60 @@
+name: Build Delce for Android
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    paths:
+      - "index.html"
+      - "main.js"
+      - "package.json"
+      - "capacitor.config.json"
+      - "scripts/**"
+      - ".github/workflows/build-android.yml"
+      - "assets/icon.ico"
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get source code
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python image tools
+        run: pip install pillow
+      - name: Install dependencies
+        run: npm install
+      - name: Generate approved Delce icon
+        run: npm run predist
+      - name: Prepare mobile app
+        run: npm run build:mobile
+      - name: Create Android project
+        run: npx cap add android
+      - name: Apply Delce Android icons
+        run: python scripts/set-android-icon.py
+      - name: Sync Android project
+        run: npx cap sync android
+      - name: Build APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Delce-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
